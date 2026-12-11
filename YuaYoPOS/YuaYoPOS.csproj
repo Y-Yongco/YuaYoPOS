@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{AA12703A-4E86-4F6D-9BC7-6F30D8E0906D}</ProjectGuid>
+    <OutputType>WinExe</OutputType><RootNamespace>YuaYoPOS</RootNamespace><AssemblyName>YuaYoPOS</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <LangVersion>7.3</LangVersion><StartupObject>YuaYoPOS.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><Optimize>false</Optimize><OutputPath>bin\Debug\</OutputPath><DefineConstants>DEBUG;TRACE</DefineConstants><WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\Release\</OutputPath><DefineConstants>TRACE</DefineConstants><WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Configuration" /><Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" /><Reference Include="System.Drawing" /><Reference Include="System.Windows.Forms" /><Reference Include="System.Xml" /><Reference Include="System.Transactions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Data\PasswordHasher.cs" />
+    <Compile Include="Data\Repositories.cs" />
+    <Compile Include="Data\Db.cs" />
+    <Compile Include="Data\Yongco.designer.cs">
+      <AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>Yongco.dbml</DependentUpon>
+    </Compile>
+    <None Include="Data\Yongco.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator><LastGenOutput>Yongco.designer.cs</LastGenOutput><CustomToolNamespace>YuaYoPOS.Data</CustomToolNamespace><SubType>Designer</SubType>
+    </None>
+    <None Include="Data\Yongco.dbml.layout"><DependentUpon>Yongco.dbml</DependentUpon></None>
+    <Compile Include="Domain\Models.cs" />
+    <Compile Include="Forms\LoginForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\MainForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\ProductEditorForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\ProductForm.cs" />
+    <Compile Include="Forms\Ui.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Services\Services.cs" />
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

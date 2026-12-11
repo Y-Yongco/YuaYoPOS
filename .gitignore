@@ -1,0 +1,15 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.bak
+*.mdf
+*.ldf
+*.log
+Installer/Payload/*
+!Installer/Payload/.gitkeep
+Installer/Staging/
+Installer/Output/
+*.msi
+*.exe

@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Database xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007" Name="Yongco" Class="YongcoDataContext" EntityNamespace="YuaYoPOS.Data" ContextNamespace="YuaYoPOS.Data">
+  <Table Name="dbo.Roles" Member="Roles">
+    <Type Name="RoleRow">
+      <Column Name="RoleId" Type="System.Int32" DbType="Int IDENTITY NOT NULL" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" Member="RoleId" Storage="_RoleId" />
+      <Column Name="RoleName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" Member="RoleName" Storage="_RoleName" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" Member="Description" Storage="_Description" />
+      <Association Name="Roles_Users" Member="Users" Storage="_Users" Type="UserRow" ThisKey="RoleId" OtherKey="RoleId" Cardinality="Many" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Users" Member="Users">
+    <Type Name="UserRow">
+      <Column Name="UserId" Type="System.Int32" DbType="Int IDENTITY NOT NULL" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" Member="UserId" Storage="_UserId" />
+      <Column Name="Username" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" Member="Username" Storage="_Username" />
+      <Column Name="PasswordHash" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" Member="PasswordHash" Storage="_PasswordHash" />
+      <Column Name="Salt" Type="System.String" DbType="VarChar(32) NOT NULL" CanBeNull="false" Member="Salt" Storage="_Salt" />
+      <Column Name="PasswordIterations" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="PasswordIterations" Storage="_PasswordIterations" />
+      <Column Name="FullName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" Member="FullName" Storage="_FullName" />
+      <Column Name="RoleId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="RoleId" Storage="_RoleId" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" Member="IsActive" Storage="_IsActive" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" Member="CreatedAt" Storage="_CreatedAt" />
+      <Column Name="LastLoginAt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" Member="LastLoginAt" Storage="_LastLoginAt" />
+      <Association Name="Roles_Users" Member="Role" Storage="_Role" Type="RoleRow" ThisKey="RoleId" OtherKey="RoleId" IsForeignKey="true" Cardinality="One" />
+      <Association Name="Users_InventoryLog" Member="InventoryLogs" Storage="_InventoryLogs" Type="InventoryLogRow" ThisKey="UserId" OtherKey="UserId" Cardinality="Many" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Categories" Member="Categories">
+    <Type Name="CategoryRow">
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int IDENTITY NOT NULL" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" Member="CategoryId" Storage="_CategoryId" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" Member="Name" Storage="_Name" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" Member="Description" Storage="_Description" />
+      <Association Name="Categories_Products" Member="Products" Storage="_Products" Type="ProductRow" ThisKey="CategoryId" OtherKey="CategoryId" Cardinality="Many" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Products" Member="Products">
+    <Type Name="ProductRow">
+      <Column Name="ProductId" Type="System.Int32" DbType="Int IDENTITY NOT NULL" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" Member="ProductId" Storage="_ProductId" />
+      <Column Name="Sku" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" Member="Sku" Storage="_Sku" />
+      <Column Name="Barcode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" Member="Barcode" Storage="_Barcode" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" Member="Name" Storage="_Name" />
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="CategoryId" Storage="_CategoryId" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" Member="Price" Storage="_Price" />
+      <Column Name="Cost" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" Member="Cost" Storage="_Cost" />
+      <Column Name="StockQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="StockQty" Storage="_StockQty" />
+      <Column Name="ReorderLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="ReorderLevel" Storage="_ReorderLevel" />
+      <Column Name="Image" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" Member="Image" Storage="_Image" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" Member="IsActive" Storage="_IsActive" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" Member="CreatedAt" Storage="_CreatedAt" />
+      <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" Member="UpdatedAt" Storage="_UpdatedAt" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="Timestamp NOT NULL" CanBeNull="false" IsVersion="true" IsDbGenerated="true" AutoSync="Always" Member="RowVersion" Storage="_RowVersion" />
+      <Association Name="Categories_Products" Member="Category" Storage="_Category" Type="CategoryRow" ThisKey="CategoryId" OtherKey="CategoryId" IsForeignKey="true" Cardinality="One" />
+      <Association Name="Products_InventoryLog" Member="InventoryLogs" Storage="_InventoryLogs" Type="InventoryLogRow" ThisKey="ProductId" OtherKey="ProductId" Cardinality="Many" />
+    </Type>
+  </Table>
+  <Table Name="dbo.InventoryLog" Member="InventoryLogs">
+    <Type Name="InventoryLogRow">
+      <Column Name="LogId" Type="System.Int32" DbType="Int IDENTITY NOT NULL" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" Member="LogId" Storage="_LogId" />
+      <Column Name="ProductId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="ProductId" Storage="_ProductId" />
+      <Column Name="ChangeQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="ChangeQty" Storage="_ChangeQty" />
+      <Column Name="Reason" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" Member="Reason" Storage="_Reason" />
+      <Column Name="UserId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" Member="UserId" Storage="_UserId" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" Member="CreatedAt" Storage="_CreatedAt" />
+      <Association Name="Products_InventoryLog" Member="Product" Storage="_Product" Type="ProductRow" ThisKey="ProductId" OtherKey="ProductId" IsForeignKey="true" Cardinality="One" />
+      <Association Name="Users_InventoryLog" Member="User" Storage="_User" Type="UserRow" ThisKey="UserId" OtherKey="UserId" IsForeignKey="true" Cardinality="One" />
+    </Type>
+  </Table>
+  <Table Name="dbo.vw_DashboardMetrics" Member="DashboardMetrics">
+    <Type Name="DashboardMetricsRow">
+      <Column Name="TotalProducts" Type="System.Int32" DbType="Int" CanBeNull="true" Member="TotalProducts" Storage="_TotalProducts" />
+      <Column Name="ActiveProducts" Type="System.Int32" DbType="Int" CanBeNull="true" Member="ActiveProducts" Storage="_ActiveProducts" />
+      <Column Name="TotalStock" Type="System.Int64" DbType="BigInt" CanBeNull="true" Member="TotalStock" Storage="_TotalStock" />
+      <Column Name="LowStockCount" Type="System.Int32" DbType="Int" CanBeNull="true" Member="LowStockCount" Storage="_LowStockCount" />
+      <Column Name="InventoryValue" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" Member="InventoryValue" Storage="_InventoryValue" />
+    </Type>
+  </Table>
+</Database>

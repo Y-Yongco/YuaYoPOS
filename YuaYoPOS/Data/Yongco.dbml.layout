@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="Yongco">
+  <DataContextMoniker Name="/YongcoDataContext" />
+  <nestedChildShapes>
+    <classShape Id="b4b1dfb9-1544-4393-8b36-a8675834b85c" absoluteBounds="0.5, 0.5, 2.8, 1.4100000000000001">
+      <DataClassMoniker Name="/YongcoDataContext/RoleRow" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b8f355f3-093c-4e27-9327-d85a810f76c1" absoluteBounds="0.515, 0.96, 2.77, 0.8500000000000001" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c820faec-16e6-49b0-bb28-9c50e7ddfdb9" absoluteBounds="0.5, 2.1, 2.8, 2.93">
+      <DataClassMoniker Name="/YongcoDataContext/UserRow" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9634f5e0-4690-41d4-92f9-bf840545a052" absoluteBounds="0.515, 2.56, 2.77, 2.37" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="633d4f71-b92f-4e82-a01e-f077a7281eaa" absoluteBounds="4, 0.5, 2.8, 1.4100000000000001">
+      <DataClassMoniker Name="/YongcoDataContext/CategoryRow" />
+      <nestedChildShapes>
+        <elementListCompartment Id="47bda235-9685-48bf-9f5e-c65350ed66bd" absoluteBounds="4.015, 0.96, 2.77, 0.8500000000000001" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6bdc4b3c-fe3d-49cc-a536-1a2f00a0c318" absoluteBounds="4, 2.1, 2.8, 3.69">
+      <DataClassMoniker Name="/YongcoDataContext/ProductRow" />
+      <nestedChildShapes>
+        <elementListCompartment Id="02086bec-5a28-4ae9-916c-14a2ff376367" absoluteBounds="4.015, 2.56, 2.77, 3.13" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c09634c7-3a49-4279-8500-3a5d49dbad68" absoluteBounds="7.5, 2.8, 2.8, 2.17">
+      <DataClassMoniker Name="/YongcoDataContext/InventoryLogRow" />
+      <nestedChildShapes>
+        <elementListCompartment Id="25a95d72-fe08-44cc-a0bd-c8e1c349dcec" absoluteBounds="7.515, 3.26, 2.77, 1.6099999999999999" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e7b28da4-9c98-415e-ba12-e3b61242cbed" absoluteBounds="7.5, 0.5, 2.8, 1.6">
+      <DataClassMoniker Name="/YongcoDataContext/DashboardMetricsRow" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5facdef9-e15f-420e-aa3e-1ac686379c7e" absoluteBounds="7.515, 0.96, 2.77, 1.04" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(1.9 : 1.9100000000000001); (1.9 : 2.1)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/YongcoDataContext/RoleRow/Roles_Users" />
+      <nodes>
+        <classShapeMoniker Id="b4b1dfb9-1544-4393-8b36-a8675834b85c" />
+        <classShapeMoniker Id="c820faec-16e6-49b0-bb28-9c50e7ddfdb9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.4 : 1.9100000000000001); (5.4 : 2.1)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/YongcoDataContext/CategoryRow/Categories_Products" />
+      <nodes>
+        <classShapeMoniker Id="633d4f71-b92f-4e82-a01e-f077a7281eaa" />
+        <classShapeMoniker Id="6bdc4b3c-fe3d-49cc-a536-1a2f00a0c318" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.8 : 3.9450000000000003); (7.35 : 3.9450000000000003); (7.35 : 3.885); (7.5 : 3.885)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/YongcoDataContext/ProductRow/Products_InventoryLog" />
+      <nodes>
+        <classShapeMoniker Id="6bdc4b3c-fe3d-49cc-a536-1a2f00a0c318" />
+        <classShapeMoniker Id="c09634c7-3a49-4279-8500-3a5d49dbad68" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.3 : 3.5650000000000004); (7.35 : 3.5650000000000004); (7.35 : 3.885); (7.5 : 3.885)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/YongcoDataContext/UserRow/Users_InventoryLog" />
+      <nodes>
+        <classShapeMoniker Id="c820faec-16e6-49b0-bb28-9c50e7ddfdb9" />
+        <classShapeMoniker Id="c09634c7-3a49-4279-8500-3a5d49dbad68" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
